@@ -1,12 +1,18 @@
 # Security Policy
 
+**Maintenance paused — 13 December 2026.** ManifoldKit is inactive. There is no
+active upstream security-support or response commitment. Published code and
+documentation are historical reference, provided as-is under the [existing MIT
+license](LICENSE). The implementation guarantees and test descriptions below do
+not promise ongoing fixes, compatibility updates, or security monitoring.
+
 ManifoldKit is a Swift package for building local-first and cloud-optional chat
 interfaces on Apple platforms. This document describes:
 
-- [Supported versions](#supported-versions) — what gets security fixes.
+- [Supported versions](#supported-versions) — no active upstream security support.
 - [Supported build modes](#supported-build-modes) — what each build mode guarantees,
   what enforces the guarantee, and what is explicitly **not** guaranteed.
-- [Reporting a vulnerability](#reporting-a-vulnerability) — how to disclose privately.
+- [Reporting a vulnerability](#reporting-a-vulnerability) — reporting limitations during the pause.
 - [Cryptography at rest](#cryptography-at-rest) — what the framework does with secrets and
   user data on disk.
 - [Pending mitigations](#pending-mitigations) — known gaps with linked tracking issues.
@@ -18,17 +24,21 @@ SSE bounds, download path validation) at API granularity.
 
 ## Supported Versions
 
-ManifoldKit is pre-1.0. Only the most recent minor release receives security fixes. Earlier
-minors are end-of-life on the day a new minor ships.
+No published version receives active upstream security maintenance during the
+pause. This supersedes the former latest-minor support policy.
 
-| Version       | Status                          |
-|---------------|---------------------------------|
-| `0.72.x`      | Supported (security + bug fix)  |
-| `< 0.72`      | End-of-life (earlier minors)    |
+| Version | Status |
+|---|---|
+| All published versions | No active upstream security support; historical code provided as-is |
 
-When ManifoldKit reaches `1.0.0`, this table will switch to a longer support window.
+There is no timetable for fixes, releases, compatibility updates, or security
+responses. Evaluate and maintain the version you use, or choose a maintained fork.
 
 ## Supported Build Modes
+
+This section preserves the published implementation's build-mode guarantees and
+the checked-in mechanisms that enforce them. It is historical technical reference,
+not an active upstream maintenance or security-support commitment.
 
 ManifoldKit documents four **product-graph** build modes (not SwiftPM trait
 modes — traits for cloud/local backends retired in v0.48). Each row of the
@@ -174,38 +184,39 @@ responsibility:
 
 ## Reporting a Vulnerability
 
-Report suspected vulnerabilities through
-[GitHub Security Advisories](https://github.com/ManifoldKit/ManifoldKit/security/advisories/new).
-This keeps the discussion private until a fix is ready. Please **do not** open public
-issues for security-impacting bugs.
+There is no actively monitored upstream vulnerability-reporting channel during
+the maintenance pause. Do not rely on a GitHub issue, pull request, or private
+advisory submission to receive acknowledgment, triage, or a fix.
 
-Include:
+For a maintained fork, downstream application, or third-party dependency, use that
+maintainer's current security-reporting policy. Existing
+[GitHub Security Advisories](https://github.com/ManifoldKit/ManifoldKit/security/advisories)
+remain historical reference.
+
+If preparing a report for an active downstream maintainer, include:
 
 - A description of the vulnerability and impact.
 - Steps to reproduce.
-- Affected versions (the `0.72.x` baseline plus any earlier minor you've reproduced
-  on).
-- Any potential mitigations or workarounds you've identified.
+- The exact affected version or commit.
+- Potential mitigations or workarounds.
 
 ### Response timeline
 
-| Step                            | Target           |
-|---------------------------------|------------------|
-| Acknowledge report              | 48 hours         |
-| Triage and severity assessment  | 5 business days  |
-| Patch release                   | 30 days          |
+The former response targets no longer apply.
 
-Complex issues may extend the timeline. We will keep you informed of progress and
-credit reporters in the release notes for confirmed vulnerabilities unless you ask
-for anonymity.
+| Step | Commitment during the pause |
+|---|---|
+| Acknowledge report | No timetable or commitment |
+| Triage and severity assessment | No timetable or commitment |
+| Patch or advisory publication | No timetable or commitment |
 
 ### Disclosure policy
 
-We follow coordinated disclosure: once a fix is released, a security advisory with
-full details is published. We ask reporters to wait until the advisory is published
-before disclosing publicly.
+There is no active upstream coordinated-disclosure or advisory-publication service.
+Coordinate reports and disclosure with any active downstream maintainer whose
+application or fork is affected; do not assume an upstream patch is forthcoming.
 
-There is no bug bounty programme today.
+There is no bug bounty programme.
 
 ## Cryptography at Rest
 
@@ -304,7 +315,8 @@ responsibility:
 
 ## Pending Mitigations
 
-The following are known gaps with tracking issues. Each is listed in
+The following historical gaps and tracking links are retained for reference;
+there is no upstream commitment to resolve them during the pause. Each is listed in
 [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) under "Known non-mitigations":
 
 - **Macro plugin sandbox** — SwiftPM `.buildToolPlugin` / `.commandPlugin` declarations

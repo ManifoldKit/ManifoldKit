@@ -1,9 +1,16 @@
 # Contributing to ManifoldKit
 
-Thank you for your interest in contributing.
+**Maintenance paused — 13 December 2026.** ManifoldKit is inactive. Forks and
+adaptations are welcome under the [existing MIT license](LICENSE). There is no
+timetable for upstream reviews, merges, fixes, releases, compatibility updates,
+or security responses. Published code and documentation are provided as-is.
 
-This guide is **indexed by change type** — find the section that matches the change
-you're making and follow the gates listed there. Cross-references point at
+This guide preserves the former upstream contribution workflow and technical
+build/test references for people evaluating or adapting the code. It does not
+invite submissions with an expectation of upstream review or merge.
+
+The technical guide is **indexed by change type** — find the section that matches
+your adaptation and use the gates listed there. Cross-references point at
 [AGENTS.md](AGENTS.md), the canonical contributor authority; [CLAUDE.md](CLAUDE.md)
 is only a harness stub.
 
@@ -364,10 +371,9 @@ generation has something to work with.
 
 ## DX budget
 
-The project allocates one `dx:`-prefixed PR per minor release cycle exclusively
-for developer-experience debt. This is calendar-driven, not opportunistic — DX
-work loses to feature work every time when it competes for the same slot, so it
-gets its own slot.
+Before the maintenance pause, the project allocated one `dx:`-prefixed PR per
+minor release cycle for developer-experience debt. The criteria below are retained
+as historical guidance; no new cycle or work allocation is scheduled.
 
 What counts:
 
@@ -386,12 +392,14 @@ What doesn't count:
   those are `feat:`.
 - Bug fixes — those are `fix:`.
 
-The DX budget issue is filed from the
+The former DX budget issue template is the
 [README pruning ritual issue template](.github/ISSUE_TEMPLATE/readme-prune.md)
-at the start of each cycle. Maintainers can pick it up directly or label it
-`good first issue` for community contributors.
+and remains available for adaptations of that workflow.
 
 ## Pull request process
+
+The former upstream process is retained below as a technical reference. Upstream
+review and merging are paused, with no resumption timetable.
 
 1. **Branch off `main`.** Direct pushes to `main` are blocked.
 2. **Open a PR via `gh`:** `gh pr create --title "feat: ..." --body "..."`.
@@ -400,7 +408,8 @@ at the start of each cycle. Maintainers can pick it up directly or label it
 5. **Wait for CI** before flagging "ready to merge". CI runs every CI-safe test
    suite listed in the [Pre-push checklist](#pre-push-checklist).
 
-The maintainer merges PRs once at least one approval is received and CI is green.
+Before the pause, upstream merges required approval and green CI. These checks
+do not create an expectation that a submission will now be reviewed or merged.
 
 ## PR hygiene
 
@@ -424,7 +433,9 @@ For the full PR-hygiene rationale, see [AGENTS.reference.md § Issue & PR hygien
 
 ## Reporting bugs
 
-Open a GitHub issue using the **Bug Report** template. Include:
+Upstream bug triage and fixes are paused, with no response timetable. Existing
+issues remain historical reference. If reporting to a maintained fork or
+downstream application, follow its maintainer's process and include:
 
 - A minimal reproduction case.
 - Platform and OS version (e.g. macOS 15.4, Apple M3).
@@ -435,8 +446,9 @@ Don't open public issues for security-impacting bugs — see the next section.
 
 ## Reporting security vulnerabilities
 
-Use [GitHub Security Advisories](https://github.com/ManifoldKit/ManifoldKit/security/advisories/new)
-for private disclosure. Full policy in [SECURITY.md](SECURITY.md#reporting-a-vulnerability).
+There is no actively monitored upstream reporting channel or security-response
+commitment during the pause. See [SECURITY.md](SECURITY.md#reporting-a-vulnerability)
+for the current policy before sending a report.
 
 ## License
 
