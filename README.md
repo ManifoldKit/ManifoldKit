@@ -1,5 +1,14 @@
 # ManifoldKit
 
+> **Maintenance paused — 13 December 2026.** This project is inactive. The
+> published code and documentation remain available as historical reference,
+> provided as-is under the [existing MIT license](LICENSE). Forks and adaptations
+> are welcome under those terms. There is no timetable for upstream reviews,
+> merges, fixes, releases, compatibility updates, or security responses.
+> See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) for the
+> current contribution and security-support status. Technical documentation below
+> describes the published implementation, not an ongoing maintenance commitment.
+
 [![CI](https://github.com/ManifoldKit/ManifoldKit/actions/workflows/ci.yml/badge.svg)](https://github.com/ManifoldKit/ManifoldKit/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ManifoldKit/ManifoldKit?sort=semver)](https://github.com/ManifoldKit/ManifoldKit/releases/latest)
 [![License: MIT](https://img.shields.io/github/license/ManifoldKit/ManifoldKit)](LICENSE)
@@ -181,11 +190,11 @@ Table-stakes capabilities that ship today (verified in source):
 - **Metrics + cost estimation** for observability.
 - **On-device image generation** — `FluxDiffusionBackend` (FLUX.1 Schnell) and `MLXDiffusionBackend` (SDXL Turbo), via the [`manifold-mlx`](https://github.com/ManifoldKit/manifold-mlx) companion package.
 
-**Status:** ManifoldKit is pre-1.0; breaking changes can land between minor versions. Deferred reliability features (e.g. mid-stream resume) are tracked in [docs/RELIABILITY.md](docs/RELIABILITY.md).
+**Status:** Maintenance is paused. The published releases are pre-1.0; deferred reliability features (e.g. mid-stream resume) remain historical backlog in [docs/RELIABILITY.md](docs/RELIABILITY.md), without a delivery commitment.
 
 **Dev-tool products** — `ManifoldTools`, `ManifoldTestSupport`, `ManifoldPersistenceTestSupport`, and `ManifoldBackendTestKit` — are semver-exempt and may break in any minor release. Each provides published APIs for real external consumers (eval repo, companion packages, local apps) and every break receives a migration note, but they are not bound to the core stability promise: they are developer tooling, and linking one means accepting the looser promise. See [docs/API-DESIGN.md § 7](docs/API-DESIGN.md#7-semver-exempt-products) for the complete policy and consumer list.
 
-**Maturity tiers.** Not every product carries the same stability promise. [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md) is the normative page assigning every published product — Core guarantee, Supported first-party integration, Experimental, or Labs — so you know what you can build on today vs. what may move under you.
+**Historical maturity tiers.** These classifications describe the published implementation and do not imply active maintenance during the pause. Not every product carried the same stability promise. [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md) is the normative page assigning every published product — Core guarantee, Supported first-party integration, Experimental, or Labs — so you know what you can build on today vs. what may move under you.
 
 ## Beyond chat
 
@@ -469,7 +478,7 @@ GGUF models require explicit chat formatting. ManifoldKit includes templates for
 
 ## Security
 
-See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for the full threat model. A quick summary:
+There is no active upstream security-response commitment; see the current [security policy](SECURITY.md). The historical [threat model](docs/THREAT_MODEL.md) and implementation summary remain available:
 
 - API keys stored in Keychain with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`.
 - Keys read just-in-time from Keychain rather than cached as long-lived properties; during an in-flight `URLSession` request the key bytes do exist in process memory as a Swift `String` and are not zeroized after use (see [docs/FIPS.md](docs/FIPS.md) §non-mitigations).
